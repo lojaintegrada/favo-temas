@@ -2,6 +2,9 @@
 
 ## Não publicado
 
+- Páginas do tema passam para o formato v4. Nada muda na loja para o cliente final.
+- As vitrines da home (Destaques, Lançamentos e Mais Vendidos) passam a ser blocos, com o título configurável.
+
 ## 75 — 2026-12-01
 
 - HTMX atualizado da versão 4.0.1 para a 4.0.2. Corrige falha na troca de conteúdo no Chrome 124 a 145.
