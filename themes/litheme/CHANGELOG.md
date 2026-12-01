@@ -2,6 +2,8 @@
 
 ## Não publicado
 
+## 75 — 2026-12-01
+
 - HTMX atualizado da versão 4.0.1 para a 4.0.2. Corrige falha na troca de conteúdo no Chrome 124 a 145.
 - Para quem ativou "reduzir movimento" no sistema, os drawers (busca, menu, minicart, filtros), modais, dropdowns e menus passam a abrir e fechar sem animação.
 
