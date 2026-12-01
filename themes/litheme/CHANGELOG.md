@@ -2,6 +2,8 @@
 
 ## Não publicado
 
+## 74 — 2026-12-01
+
 - Promoções de brinde com mais de uma opção: o carrinho e o minicart mostram, abaixo dos itens, os brindes disponíveis para o cliente escolher. O brinde é escolhido ao selecionar a variação, sem botão de confirmar; brinde sem variação tem o botão "Escolher este brinde". Com mais de 3 brindes, o carrinho mostra um resumo que abre a lista completa.
 - Ao clicar em "Finalizar compra" sem ter escolhido o brinde, o cliente é perguntado se quer escolher o brinde ou continuar sem ele. "Escolher brinde" leva até a escolha.
 - O brinde escolhido pelo cliente ganha o botão de remover, que devolve a escolha para o seletor. Brindes concedidos automaticamente continuam sem esse botão.
