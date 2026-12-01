@@ -6,6 +6,10 @@
 - Ao clicar em "Finalizar compra" sem ter escolhido o brinde, o cliente é perguntado se quer escolher o brinde ou continuar sem ele. "Escolher brinde" leva até a escolha.
 - O brinde escolhido pelo cliente ganha o botão de remover, que devolve a escolha para o seletor. Brindes concedidos automaticamente continuam sem esse botão.
 - Botões "Aplicar cupom" e "Remover cupom": o ícone de carregamento deixa de ocupar espaço vazio ao lado do texto e passa a aparecer no lugar dele enquanto o cupom é processado.
+- Card de produto: passa a mostrar a chamada da promoção do produto junto das outras etiquetas. Quando há mais de uma promoção, aparece só a primeira.
+- Página de produto: acima da marca e do nome aparecem as etiquetas "Frete Grátis", o percentual de desconto e as chamadas das promoções do produto. Antes, a página não mostrava nenhuma dessas etiquetas.
+- Carrinho e minicart: cada item mostra em verde as promoções já aplicadas a ele e em amarelo o que falta para ganhar uma promoção. Quando o item tem uma promoção "leve X, pague Y", as promoções de desconto percentual ou em valor do item não aparecem.
+- Etiquetas do card de produto ("Lançamento", "Frete Grátis", desconto) ficam menores e com fundo claro, em vez da cor sólida.
 
 ## 72 — 2026-11-11
 
