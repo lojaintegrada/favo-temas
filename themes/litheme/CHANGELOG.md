@@ -2,6 +2,9 @@
 
 ## Não publicado
 
+- HTMX atualizado da versão 4.0.1 para a 4.0.2. Corrige falha na troca de conteúdo no Chrome 124 a 145.
+- Para quem ativou "reduzir movimento" no sistema, os drawers (busca, menu, minicart, filtros), modais, dropdowns e menus passam a abrir e fechar sem animação.
+
 ## 74 — 2026-12-01
 
 - Promoções de brinde com mais de uma opção: o carrinho e o minicart mostram, abaixo dos itens, os brindes disponíveis para o cliente escolher. O brinde é escolhido ao selecionar a variação, sem botão de confirmar; brinde sem variação tem o botão "Escolher este brinde". Com mais de 3 brindes, o carrinho mostra um resumo que abre a lista completa.
