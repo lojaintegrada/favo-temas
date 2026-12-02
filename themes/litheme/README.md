@@ -82,8 +82,9 @@ Campos do bloco além de `name`, `template` e `properties_schema`:
 - `display_name`: nome mostrado ao lojista. O `name` é só o identificador.
 - `required_data`: os dados que o template usa, no mesmo formato do `data` da página (a chave
   é o nome em `data`, com `function` e `args`). Ele **não é usado no render**: serve para o
-  editor saber o que declarar. O `data` continua obrigatório no componente da página, e os
-  dois precisam bater.
+  editor saber o que declarar. O `data` continua obrigatório no componente da página, com as
+  mesmas chaves e funções. A página pode completar os `args` (ex.: o `location` dos banners,
+  que muda de página para página).
 - `allowed_pages` e `_experimental` são opcionais e não afetam o render.
 
 **Decisão do tema não é prop.** Modo esqueleto/conteúdo, slot e layout por tipo de página
@@ -94,8 +95,12 @@ ficam no próprio template:
 - variação por tipo de página → `ctx.location` (`product`, `cart`, `page`, `category`,
   `search`…), como na barra flutuante e no breadcrumb;
 - variação dentro da mesma página → arquivo irmão que faz `render` com o valor fixo
-  (`banner/full.liquid`, `banner/showcase-odd.liquid`,
-  `buy-together/before-product.liquid`, `home/shelf-newest.liquid`).
+  (`banner/full.liquid`, `buy-together/before-product.liquid`, `home/shelf-newest.liquid`).
+- a posição do banner é fixa por bloco (`banner_full`, `banner_stripe`, `banner_mini`,
+  `banner_showcase`), porque cada posição cadastrada no painel tem um layout próprio. O que o
+  lojista escolhe é a proporção da imagem, se o título aparece sobre ela (`show_title`, menos
+  na tarja, que não tem título) e, na vitrine, que parte da lista mostrar (`offset`/`limit`) e
+  quantos por linha (`columns`).
 
 **CSS** usa as variáveis de tema do DaisyUI (`--color-primary`, `--color-base-100`).
 Personalize em `theme.css` — não sobrescreva utilitários do DaisyUI dentro dos templates.

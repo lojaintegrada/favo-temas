@@ -4,6 +4,11 @@
 
 - Páginas do tema passam para o formato v4. Nada muda na loja para o cliente final.
 - As vitrines da home (Destaques, Lançamentos e Mais Vendidos) passam a ser blocos, com o título configurável.
+- Os banners (principal, tarja, mini banners e banners de vitrine) passam a ser blocos em todas as páginas que exibem banner.
+- Cada bloco de banner ganha a opção "Proporção da imagem". "Original" mantém o comportamento de hoje, em que a altura segue a imagem enviada. "Padronizada" recorta a imagem numa proporção fixa: banner principal 4:5 no celular e 5:2 no computador, mini banner quadrado, vitrine 8:5 e tarja 6:1.
+- Os blocos de banner principal, mini banners e banners de vitrine ganham a opção de mostrar ou esconder o título do banner sobre a imagem. Por padrão o título continua aparecendo.
+- Banners de vitrine: cada bloco define a partir de qual banner começa, quantos mostra e quantos ficam por linha no computador (1, 2 ou 3). Assim a página pode ter vários blocos de vitrine, cada um com uma parte da lista.
+- Na home, o primeiro bloco de banners de vitrine passa a mostrar os banners 1 e 2, e o segundo, do 3º em diante. Antes a lista era dividida ao meio, então lojas com um número de banners de vitrine diferente de 4 veem a divisão mudar.
 
 ## 75 — 2026-12-01
 

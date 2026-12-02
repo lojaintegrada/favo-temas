@@ -38,8 +38,8 @@
           "type": "container",
           "components": [
             {
-              "type": "template",
-              "template": "shared/components/banner/full.liquid",
+              "type": "block",
+              "block": "banner_full",
               "data": {
                 "banners": {
                   "args": {
@@ -51,8 +51,8 @@
               }
             },
             {
-              "type": "template",
-              "template": "shared/components/banner/stripe-banners.liquid",
+              "type": "block",
+              "block": "banner_stripe",
               "data": {
                 "banners": {
                   "args": {
@@ -77,8 +77,9 @@
               }
             },
             {
-              "type": "template",
-              "template": "shared/components/banner/showcase-odd.liquid",
+              "type": "block",
+              "block": "banner_showcase",
+              "properties": { "offset": 1, "limit": 2 },
               "data": {
                 "banners": {
                   "args": {
@@ -90,8 +91,8 @@
               }
             },
             {
-              "type": "template",
-              "template": "shared/components/banner/mini.liquid",
+              "type": "block",
+              "block": "banner_mini",
               "data": {
                 "banners": {
                   "args": {
@@ -116,8 +117,9 @@
               }
             },
             {
-              "type": "template",
-              "template": "shared/components/banner/showcase-even.liquid",
+              "type": "block",
+              "block": "banner_showcase",
+              "properties": { "offset": 3 },
               "data": {
                 "banners": {
                   "args": {
