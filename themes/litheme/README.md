@@ -75,8 +75,16 @@ da vitrine). Cada prop do schema vira um campo no painel, então só entra no sc
 lojista pode mudar. O bloco aponta para o template com o mesmo caminho usado nas páginas
 (`shared/components/...`, sem `templates/` nem `.liquid`). Não use `templates/blocks/`. A
 plataforma valida as props no `push`/`sync` e entrega `props` com os defaults aplicados,
-então não use `| default:` para uma prop que está no schema. O `data` continua declarado
-na página.
+então não use `| default:` para uma prop que está no schema.
+
+Campos do bloco além de `name`, `template` e `properties_schema`:
+
+- `display_name`: nome mostrado ao lojista. O `name` é só o identificador.
+- `required_data`: os dados que o template usa, no mesmo formato do `data` da página (a chave
+  é o nome em `data`, com `function` e `args`). Ele **não é usado no render**: serve para o
+  editor saber o que declarar. O `data` continua obrigatório no componente da página, e os
+  dois precisam bater.
+- `allowed_pages` e `_experimental` são opcionais e não afetam o render.
 
 **Decisão do tema não é prop.** Modo esqueleto/conteúdo, slot e layout por tipo de página
 ficam no próprio template:
