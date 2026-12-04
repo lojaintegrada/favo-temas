@@ -1,6 +1,8 @@
 if (!customElements.get('cookie-alert')) {
   /**
-   * Custom element for cookie consent alert
+   * Custom element for cookie consent alert.
+   * Only shows/hides the notice: the rule (window.li_cookies.pendente) and the storage of the
+   * choice (window.li_cookies.registrar) live in the platform.
    * @class CookieAlert
    * @extends HTMLElement
    */
@@ -9,10 +11,6 @@ if (!customElements.get('cookie-alert')) {
       super();
       /** @type {boolean} */
       this._open = false;
-      /** @type {string|null} */
-      this.policyUpdatedDate = this.getAttribute('data-policy-updated-date');
-      /** @type {string|null} */
-      this.storageValue = localStorage.getItem('li-aceite-cookies');
     }
 
     /**
@@ -51,9 +49,6 @@ if (!customElements.get('cookie-alert')) {
      * @returns {void}
      */
     connectedCallback() {
-      if (!!this.policyUpdatedDate) {
-        this.policyUpdatedDate = new Date(this.policyUpdatedDate).getTime();
-      }
       this.initTimeout();
     }
 
@@ -62,11 +57,7 @@ if (!customElements.get('cookie-alert')) {
      * @returns {void}
      */
     initTimeout() {
-      if (!!this.storageValue) {
-        if (!this.policyUpdatedDate) return;
-        const acceptedDate = new Date(parseInt(this.storageValue)).getTime();
-        if (acceptedDate >= this.policyUpdatedDate) return;
-      }
+      if (!window.li_cookies?.pendente()) return;
 
       setTimeout(() => {
         this.open = true;
@@ -75,10 +66,11 @@ if (!customElements.get('cookie-alert')) {
 
     /**
      * Handles the close action for the cookie alert
+     * @param {'granted'|'denied'} consent - Customer choice
      * @returns {void}
      */
-    onClose() {
-      localStorage.setItem('li-aceite-cookies', this.policyUpdatedDate || Date.now().toString());
+    onClose(consent = 'granted') {
+      window.li_cookies?.registrar(consent);
       this.open = false;
     }
   }
