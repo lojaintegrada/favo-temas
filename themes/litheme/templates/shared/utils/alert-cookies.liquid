@@ -11,7 +11,12 @@
           <a href="/pagina/{{ politica_privacidade.url }}" target="_blank" class="font-bold hover:underline">Política de Privacidade</a>.
         {% endif %}
       </p>
-      <button type="button" class="btn btn-primary shrink-0" onclick="this.closest('cookie-alert').onClose()">
+      {% if layout_attributes.configuracao.politica_privacidade_consentimento %}
+        <button type="button" class="btn btn-ghost shrink-0" onclick="this.closest('cookie-alert').onClose('denied')">
+          Recusar
+        </button>
+      {% endif %}
+      <button type="button" class="btn btn-primary shrink-0" onclick="this.closest('cookie-alert').onClose('granted')">
         Entendi
         <svg class="size-4 fill-current text-primary-content ml-1 -mr-1" role="img" aria-hidden="true">
           <use xlink:href="/static/img/fontawesome-solid.svg#circle-check" href="/static/img/fontawesome-solid.svg#circle-check"></use>
@@ -19,7 +24,13 @@
       </button>
     </div>
   {% else %}
-    <cookie-alert class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-4xl w-full hidden transition-discrete" data-policy-updated-date="{{ layout_attributes.configuracao.politica_privacidade_pagina_modificacao }}">
+    <script>
+      window.li_cookies_ctx = {
+        policy_updated_at: '{{ layout_attributes.configuracao.politica_privacidade_pagina_modificacao }}',
+        consent_mode: {{ layout_attributes.configuracao.politica_privacidade_consentimento | default: false }}
+      };
+    </script>
+    <cookie-alert class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-4xl w-full hidden transition-discrete">
       <div hx-trigger="intersect once" hx-get="/partial/alert/cookies-accept" hx-select=".alert_cookies_accept" hx-swap="outerHTML"></div>
     </cookie-alert>
     <script defer src="{% asset_url '/scripts/cookie-alert.webc.js' %}"></script>
