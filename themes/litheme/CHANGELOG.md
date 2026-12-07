@@ -2,7 +2,7 @@
 
 ## Não publicado
 
-- Aviso de cookies: quando o lojista ativa "Permitir que o cliente recuse cookies não essenciais" no painel (LGPD), o aviso ganha o botão "Recusar". Ao recusar, Google Analytics, Google Tag Manager e Meta Pixel passam a funcionar sem cookies nem dados pessoais do cliente (Google Consent Mode). Sem a opção ativa, o aviso funciona como antes.
+- Aviso de cookies: quando o lojista ativa "Permitir que o cliente recuse cookies não essenciais" no painel (LGPD), o aviso ganha o botão "Recusar". Ao recusar, Google Analytics, Google Tag Manager, Meta Pixel e o pixel da OpenAI deixam de usar cookies e dados pessoais do cliente (Google Consent Mode). Sem a opção ativa, o aviso funciona como antes.
 - A regra de quando mostrar o aviso e a gravação da escolha do cliente passam para a plataforma. O tema só mostra e esconde o aviso. Para quem tem tema próprio baseado no litheme: copie `templates/shared/utils/alert-cookies.liquid` (o `window.li_cookies_ctx` e o botão "Recusar") e `assets/scripts/cookie-alert.webc.js`. Sem essa atualização, o aviso continua funcionando como hoje, mas sem a opção de recusar.
 
 ## 75 — 2026-12-01
