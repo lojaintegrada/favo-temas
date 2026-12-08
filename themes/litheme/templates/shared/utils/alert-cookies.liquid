@@ -10,18 +10,23 @@
           Para saber mais acesse nossa página de
           <a href="/pagina/{{ politica_privacidade.url }}" target="_blank" class="font-bold hover:underline">Política de Privacidade</a>.
         {% endif %}
+        {% if layout_attributes.configuracao.politica_privacidade_consentimento %}
+          <br>Se preferir, recuse os cookies não essenciais.
+        {% endif %}
       </p>
-      {% if layout_attributes.configuracao.politica_privacidade_consentimento %}
-        <button type="button" class="btn btn-ghost shrink-0" onclick="this.closest('cookie-alert').onClose('denied')">
-          Recusar
+      <div class="flex shrink-0 gap-1">
+        {% if layout_attributes.configuracao.politica_privacidade_consentimento %}
+          <button type="button" class="btn btn-ghost" onclick="this.closest('cookie-alert').onClose('denied')">
+            Recusar
+          </button>
+        {% endif %}
+        <button type="button" class="btn btn-primary" onclick="this.closest('cookie-alert').onClose('granted')">
+          Entendi
+          <svg class="size-4 fill-current text-primary-content ml-1 -mr-1" role="img" aria-hidden="true">
+            <use xlink:href="/static/img/fontawesome-solid.svg#circle-check" href="/static/img/fontawesome-solid.svg#circle-check"></use>
+          </svg>
         </button>
-      {% endif %}
-      <button type="button" class="btn btn-primary shrink-0" onclick="this.closest('cookie-alert').onClose('granted')">
-        Entendi
-        <svg class="size-4 fill-current text-primary-content ml-1 -mr-1" role="img" aria-hidden="true">
-          <use xlink:href="/static/img/fontawesome-solid.svg#circle-check" href="/static/img/fontawesome-solid.svg#circle-check"></use>
-        </svg>
-      </button>
+      </div>
     </div>
   {% else %}
     <script>
