@@ -7,6 +7,7 @@ Temas para o Favo. Cada tema vive em `themes/<nome>/` e é publicado como um `.z
 | Tema | Descrição | Releases |
 |------|-----------|----------|
 | [litheme](themes/litheme) | Liquid + Tailwind 4 / DaisyUI, HTMX e Web Components. Sem framework, sem bundler. | [ver releases](../../releases?q=litheme) |
+| [litheme-blocks](themes/litheme-blocks) | O litheme com as páginas montadas por blocos, que o lojista organiza pelo editor. | [ver releases](../../releases?q=litheme-blocks) |
 
 Cada release traz o `.zip` do tema pronto, com o arquivo `VERSION` dentro. As tags seguem o formato `<tema>@<versão>`.
 
