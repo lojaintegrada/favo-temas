@@ -1,0 +1,3 @@
+{%- if data.banners.size > 0 -%}
+  {% render 'shared/components/banner/components/full-card', banners: data.banners, show_title: props.show_title, cta_label: props.cta_label %}
+{%- endif -%}

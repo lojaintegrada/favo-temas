@@ -84,6 +84,8 @@ if (!customElements.get('carousel-embla')) {
       this.updateUI = this.updateUI.bind(this);
       this.handleWheelScroll = this.handleWheelScroll.bind(this);
       this.handleResize = this.handleResize.bind(this);
+      this.handlePeekClick = this.handlePeekClick.bind(this);
+      this.handlePointerDown = this.handlePointerDown.bind(this);
     }
 
     /**
@@ -172,7 +174,8 @@ if (!customElements.get('carousel-embla')) {
       const loop = this.getAttribute('data-loop') === 'true';
       const slidesToScroll = parseInt(this.getAttribute('data-slides-to-scroll')) || 'auto';
       const skipSnaps = this.getAttribute('data-skip-snaps') === 'true';
-      const containScroll = this.getAttribute('data-contain-scroll') || 'trimSnaps';
+      const containScrollAttr = this.getAttribute('data-contain-scroll');
+      const containScroll = containScrollAttr === 'false' ? false : containScrollAttr || 'trimSnaps';
       const dragFree = this.getAttribute('data-drag-free') === 'true';
       const draggable = this.getAttribute('data-draggable') !== 'false';
       const duration = parseInt(this.getAttribute('data-duration')) || 25;
@@ -207,8 +210,14 @@ if (!customElements.get('carousel-embla')) {
       const autoplay = this.getAttribute('data-autoplay') === 'true';
       const autoplayDelay = parseInt(this.getAttribute('data-autoplay-delay')) || 5000;
 
-      this.autoplayConfig = autoplay ? {
-        delay: autoplayDelay
+      const autoplayMobile = this.getAttribute('data-autoplay-mobile') !== 'false';
+      const autoplayEnabled = autoplay && (autoplayMobile || window.innerWidth >= EmblaCarousel.BREAKPOINTS.md);
+
+      this.jump = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+      this.autoplayConfig = autoplayEnabled ? {
+        delay: autoplayDelay,
+        instant: this.jump
       } : null;
 
       this.showProgress = this.getAttribute('data-show-progress') === 'true';
@@ -451,9 +460,50 @@ if (!customElements.get('carousel-embla')) {
       if (this.autoplayConfig && this.wheelGestures) {
         this.emblaApi.on('scroll', this.handleWheelScroll);
       }
+      this.emblaNode.addEventListener('click', this.handlePeekClick, true);
+      this.emblaNode.addEventListener('pointerdown', this.handlePointerDown);
       if (this.autoplayConfig && this.emblaApi.snapList().length > 1) {
         this.emblaApi.plugins().autoplay?.play();
       }
+    }
+
+    /**
+     * Setas, indicador e clique no vizinho ficam fora da área que o plugin escuta
+     * (ele só para no arraste e no foco de slide), então param o autoplay aqui.
+     * @private
+     * @returns {void}
+     */
+    stopAutoplay() {
+      this.emblaApi?.plugins()?.autoplay?.stop();
+    }
+
+    /**
+     * Guarda onde o toque começou, para o clique distinguir arraste de clique
+     * @private
+     * @param {PointerEvent} event
+     */
+    handlePointerDown(event) {
+      this.pointerStartX = event.clientX;
+    }
+
+    /**
+     * Clique num slide cortado pela borda: anda um passo na direção dele em vez de
+     * seguir o link. Slide inteiro na tela recebe o clique normal.
+     * @private
+     * @param {MouseEvent} event
+     */
+    handlePeekClick(event) {
+      if (!this.emblaApi) return;
+      if (Math.abs(event.clientX - this.pointerStartX) > 10) return;
+      const slide = event.target.closest('.embla__slide');
+      if (!slide) return;
+      const view = this.emblaNode.getBoundingClientRect();
+      const rect = slide.getBoundingClientRect();
+      if (rect.left >= view.left - 1 && rect.right <= view.right + 1) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (rect.left + rect.width / 2 > view.left + view.width / 2) this.handleNextClick();
+      else this.handlePrevClick();
     }
 
     /**
@@ -463,7 +513,7 @@ if (!customElements.get('carousel-embla')) {
      */
     handleWheelScroll() {
       if (!this.emblaNode.classList.contains('is-wheel-dragging')) return;
-      this.emblaApi.plugins().autoplay?.stop();
+      this.stopAutoplay();
     }
 
     /**
@@ -472,9 +522,13 @@ if (!customElements.get('carousel-embla')) {
      * @returns {void}
      */
     handlePrevClick() {
-      if (this.emblaApi) {
-        this.emblaApi.goToPrev();
+      this.stopAutoplay();
+      if (!this.emblaApi) return;
+      if (this.options.loop && !this.emblaApi.canGoToPrev()) {
+        this.emblaApi.goTo(this.emblaApi.snapList().length - 1, this.jump);
+        return;
       }
+      this.emblaApi.goToPrev(this.jump);
     }
 
     /**
@@ -483,9 +537,13 @@ if (!customElements.get('carousel-embla')) {
      * @returns {void}
      */
     handleNextClick() {
-      if (this.emblaApi) {
-        this.emblaApi.goToNext();
+      this.stopAutoplay();
+      if (!this.emblaApi) return;
+      if (this.options.loop && !this.emblaApi.canGoToNext()) {
+        this.emblaApi.goTo(0, this.jump);
+        return;
       }
+      this.emblaApi.goToNext(this.jump);
     }
 
     /**
@@ -495,8 +553,9 @@ if (!customElements.get('carousel-embla')) {
      * @returns {void}
      */
     handleDotClick(index) {
+      this.stopAutoplay();
       if (this.emblaApi) {
-        this.emblaApi.goTo(index);
+        this.emblaApi.goTo(index, this.jump);
       }
     }
 
@@ -508,8 +567,8 @@ if (!customElements.get('carousel-embla')) {
     updateUI() {
       if (!this.emblaApi) return;
 
-      const canGoToPrev = this.emblaApi.canGoToPrev();
-      const canGoToNext = this.emblaApi.canGoToNext();
+      const canGoToPrev = this.options.loop || this.emblaApi.canGoToPrev();
+      const canGoToNext = this.options.loop || this.emblaApi.canGoToNext();
       const selectedIndex = this.emblaApi.selectedSnap();
 
       if (this.prevBtn) {
@@ -533,8 +592,9 @@ if (!customElements.get('carousel-embla')) {
       }
 
       if (this.dotButtons.length > 0) {
+        const dotIndex = this.hasAttribute('data-repeat-slides') ? selectedIndex % this.dotButtons.length : selectedIndex;
         this.dotButtons.forEach((dot, index) => {
-          const isActive = index === selectedIndex;
+          const isActive = index === dotIndex;
           dot.classList.toggle('active', isActive);
           dot.setAttribute('aria-current', isActive ? 'true' : 'false');
         });
@@ -625,6 +685,9 @@ if (!customElements.get('carousel-embla')) {
       if (this.nextBtn) {
         this.nextBtn.removeEventListener('click', this.handleNextClick);
       }
+
+      this.emblaNode?.removeEventListener('click', this.handlePeekClick, true);
+      this.emblaNode?.removeEventListener('pointerdown', this.handlePointerDown);
     }
 
     /**

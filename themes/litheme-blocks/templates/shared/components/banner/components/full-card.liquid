@@ -1,0 +1,93 @@
+{%- comment -%}
+  Banner principal em destaque. No computador, o banner ativo fica centralizado com
+  80% da largura e as bordas dos vizinhos aparecem dos dois lados. Clicar num vizinho
+  leva até ele. No celular, o banner ocupa a largura toda.
+
+  Moldura fixa: 4:5 no celular (com teto de 65svh) e 5:2 no computador (com piso de
+  380px). O slide para de crescer em 1500px de largura, então a altura trava em 600px.
+
+  Autoplay de 10s só no computador. Para quando o cliente arrasta, foca um slide ou usa
+  as setas, as barras ou o clique no vizinho.
+
+  O espaço entre slides é margem no slide (mr-4), não gap no container: com loop, o
+  embla reposiciona os slides e o gap some na emenda entre o último e o primeiro.
+
+  Com 2 ou 3 banners a lista é repetida: o embla desliga o loop quando os outros slides
+  não cobrem a tela, e o primeiro ficaria sem vizinho à esquerda. As barras de posição
+  continuam contando só os banners reais (data-repeat-slides).
+
+  Antes do JS carregar, o transform do container já põe o primeiro slide no centro, na
+  mesma posição em que o embla vai deixá-lo. O embla mede sem esse transform e o
+  substitui pelo dele, inline.
+
+  Locals:
+    banners    - data.banners
+    show_title - mostra título e botão sobre a foto
+    cta_label  - texto do botão
+{%- endcomment -%}
+{%- assign copies = 1 -%}
+{%- if banners.size == 2 or banners.size == 3 -%}{%- assign copies = 2 -%}{%- endif -%}
+<div class="w-full px-4 md:px-0 pt-4 pb-5 md:pb-6 content-auto-[500px]">
+  <carousel-embla
+    data-align="center"
+    data-contain-scroll="false"
+    data-loop="true"
+    data-autoplay="true"
+    data-autoplay-delay="10000"
+    data-autoplay-mobile="false"
+    {% if copies > 1 %}data-repeat-slides{% endif %}
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Banners em destaque"
+    class="relative flex flex-col items-center gap-4"
+  >
+    <div class="relative self-stretch">
+      <div class="embla overflow-hidden">
+        <div class="embla__container flex md:transform-[translateX(max(10%,calc(50%-750px)))]">
+          {%- for copy in (1..copies) -%}
+          {%- for banner in banners -%}
+            {%- assign eager = false -%}
+            {%- if copy == 1 and forloop.first -%}{%- assign eager = true -%}{%- endif -%}
+            <div
+              class="embla__slide relative flex-[0_0_100%] md:flex-[0_0_80%] min-w-0 aspect-4/5 md:aspect-5/2 max-h-[65svh] md:max-h-none md:min-h-95 md:max-w-375 rounded-box overflow-hidden bg-base-200{% if banners.size > 1 %} mr-4{% endif %}"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="{{ forloop.index }} de {{ banners.size }}"
+            >
+              {%- assign has_link = false -%}{%- if banner.url and banner.url contains '/' -%}{%- assign has_link = true -%}{%- endif -%}
+              {%- if has_link -%}
+                <a href="{{ banner.url }}" target="{{ banner.target | default: '_self' }}" class="block w-full h-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-base-content">
+              {%- endif -%}
+                {% render 'shared/components/banner/partials/hero-picture',
+                  banner: banner,
+                  picture_class: 'block w-full h-full',
+                  sizes: '(min-width: 1875px) 1500px, (min-width: 48rem) 80vw, 100vw',
+                  eager: eager
+                %}
+                {%- if show_title and banner.title -%}
+                  <span class="absolute inset-0 flex flex-col items-start justify-end pb-6 px-6 bg-linear-to-t from-black/60 to-transparent to-70%">
+                    {% render 'shared/components/banner/partials/hero-headline', banner: banner, cta_label: cta_label, has_link: has_link %}
+                  </span>
+                {%- endif -%}
+              {%- if has_link -%}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- if banners.size > 1 -%}
+        {%- comment -%} Setas no meio do espaço entre o slide ativo e o vizinho. Só no computador: no celular não há vizinho visível. {%- endcomment -%}
+        {% render 'partials/carousel-arrow', direction: 'prev', class: 'max-md:hidden absolute z-10 top-1/2 -translate-y-1/2 left-[max(calc(10%-30px),calc(50%-780px))]' %}
+        {% render 'partials/carousel-arrow', direction: 'next', class: 'max-md:hidden absolute z-10 top-1/2 -translate-y-1/2 right-[max(calc(10%-30px),calc(50%-780px))]' %}
+      {%- endif -%}
+    </div>
+    {%- if banners.size > 1 -%}
+      {%- comment -%} No celular as barras são o único controle além do arraste. {%- endcomment -%}
+      <div class="md:hidden flex items-center gap-2">
+        {% render 'partials/carousel-indicator', total: banners.size %}
+      </div>
+    {%- endif -%}
+  </carousel-embla>
+</div>

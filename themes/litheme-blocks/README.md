@@ -102,6 +102,9 @@ ficam no próprio template:
   lojista escolhe é a proporção da imagem, se o título aparece sobre ela (`show_title`, menos
   na tarja, que não tem título) e, na vitrine, que parte da lista mostrar (`offset`/`limit`) e
   quantos por linha (`columns`).
+- uma posição pode ter mais de um layout, cada um com o seu bloco: o "Full banner" tem o
+  `banner_full` e o `banner_full_card` (banner ativo centralizado, com os vizinhos aparecendo
+  dos lados no computador). O layout é escolhido pelo bloco, nunca por prop.
 
 **CSS** usa as variáveis de tema do DaisyUI (`--color-primary`, `--color-base-100`).
 Personalize em `theme.css` — não sobrescreva utilitários do DaisyUI dentro dos templates.

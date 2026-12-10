@@ -1,0 +1,21 @@
+{%- comment -%}
+  Seta de carrossel (botão de 44px).
+
+  Locals:
+    direction - 'prev' | 'next'
+    class     - classes extras de posição/visibilidade
+{%- endcomment -%}
+{%- if direction == 'prev' -%}
+  {%- assign control = 'data-carousel-prev' -%}
+  {%- assign icon = 'chevron-left' -%}
+  {%- assign label = 'Slide anterior' -%}
+{%- else -%}
+  {%- assign control = 'data-carousel-next' -%}
+  {%- assign icon = 'chevron-right' -%}
+  {%- assign label = 'Próximo slide' -%}
+{%- endif -%}
+<button type="button" {{ control }} class="size-11 inline-flex items-center justify-center rounded-field bg-base-200 text-base-content hover:bg-base-300 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content {{ class }}" aria-label="{{ label }}">
+  <svg class="fill-current size-4" role="img" aria-hidden="true">
+    <use xlink:href="/static/img/fontawesome-solid.svg#{{ icon }}" href="/static/img/fontawesome-solid.svg#{{ icon }}"></use>
+  </svg>
+</button>

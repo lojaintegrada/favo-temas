@@ -15,7 +15,8 @@
       <div class="embla__container flex gap-2">
         {% for banner in banners %}
           <div class="embla__slide flex-[0_0_calc(50%-0.25rem)] min-w-0">
-            {% if banner.url and banner.url contains '/' %}
+            {%- assign has_link = false -%}{%- if banner.url and banner.url contains '/' -%}{%- assign has_link = true -%}{%- endif -%}
+            {% if has_link %}
               <a href="{{ banner.url }}" target="{{ banner.target | default:'_self' }}" class="block w-full h-full">
             {% endif %}
               <picture class="block w-full h-full rounded-box overflow-hidden relative{% if fixed %} aspect-square{% endif %}">
@@ -45,7 +46,7 @@
                   </span>
                 {% endif %}
               </picture>
-            {% if banner.url and banner.url contains '/' %}
+            {% if has_link %}
               </a>
             {% endif %}
           </div>

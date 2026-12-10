@@ -16,7 +16,8 @@
       <div class="embla__container flex">
         {% for banner in banners %}
           <div class="embla__slide flex-[0_0_100%] min-w-0">
-            {% if banner.url and banner.url contains '/' %}
+            {%- assign has_link = false -%}{%- if banner.url and banner.url contains '/' -%}{%- assign has_link = true -%}{%- endif -%}
+            {% if has_link %}
               <a href="{{ banner.url }}" target="{{ banner.target | default:'_self' }}" class="block w-full">
             {% endif %}
               <picture class="block mx-auto{% if fixed %} aspect-4/5 md:aspect-5/2{% endif %}">
@@ -59,7 +60,7 @@
                   </button> {% endcomment %}
                 </span>
               {% endif %}
-            {% if banner.url and banner.url contains '/' %}
+            {% if has_link %}
               </a>
             {% endif %}
           </div>
