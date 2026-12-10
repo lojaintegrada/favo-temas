@@ -2,7 +2,7 @@
 {%- assign img_url = img_obj.path | default: '/0/0/common/product-no-image.gif' -%}
 {%- assign fixed = false -%}{%- if image_ratio == 'fixed' -%}{%- assign fixed = true -%}{%- endif -%}
 {%- assign srcset_widths = '100,120,150,180,200,220,250,280,300,350,400,450,500,550,600,650,700,750,800' | split: ',' -%}
-<div class="relative flex-1 flex items-center">
+<div class="relative {% unless fixed %}flex-1 {% endunless %}flex items-center">
   <div class="flex justify-center overflow-hidden relative m-auto w-full max-w-full min-h-ful{% if fixed %} aspect-square rounded-box{% endif %}">
     <img
       src="{{ img_url_prefix }}{{ img_url }}"
