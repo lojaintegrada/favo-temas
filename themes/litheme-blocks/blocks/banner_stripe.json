@@ -1,0 +1,23 @@
+{
+  "name": "banner_stripe",
+  "display_name": "Banner tarja",
+  "description": "Banners cadastrados na posição \"Tarja\", em largura cheia.",
+  "template": "shared/components/banner/stripe-banners",
+  "required_data": {
+    "banners": { "function": "get_banners", "args": { "position": "stripe" } }
+  },
+  "properties_schema": {
+    "type": "object",
+    "properties": {
+      "image_ratio": {
+        "type": "string",
+        "title": "Proporção da imagem",
+        "default": "original",
+        "oneOf": [
+          { "const": "original", "title": "Original (a imagem define a altura)" },
+          { "const": "fixed", "title": "Padronizada (recorta a imagem na proporção do banner)" }
+        ]
+      }
+    }
+  }
+}

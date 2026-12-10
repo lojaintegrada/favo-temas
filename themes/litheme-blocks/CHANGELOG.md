@@ -5,3 +5,7 @@
 - Primeira versão do tema litheme-blocks, a partir do litheme 75.
 - As páginas são montadas por blocos, que o lojista organiza pelo editor.
 - As vitrines da home (Destaques, Lançamentos e Mais Vendidos) são blocos, com o título configurável.
+- Os banners (principal, tarja, mini banners e banners de vitrine) são blocos em todas as páginas que exibem banner.
+- Cada bloco de banner tem a opção "Proporção da imagem". "Original" segue a altura da imagem enviada. "Padronizada" recorta a imagem numa proporção fixa: banner principal 4:5 no celular e 5:2 no computador, mini banner quadrado, vitrine 8:5 e tarja 6:1.
+- Os blocos de banner principal, mini banners e banners de vitrine têm a opção de mostrar ou esconder o título do banner sobre a imagem. Por padrão o título aparece.
+- Banners de vitrine: cada bloco define a partir de qual banner começa, quantos mostra e quantos ficam por linha no computador (1, 2 ou 3). Assim a página pode ter vários blocos de vitrine, cada um com uma parte da lista.
