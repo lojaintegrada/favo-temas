@@ -2,6 +2,9 @@
 
 ## Não publicado
 
+- Aviso de cookies: quando o lojista ativa "Permitir que o cliente recuse cookies não essenciais" no painel (LGPD), o aviso ganha o botão "Recusar" e uma frase dizendo que o cliente pode recusar os cookies não essenciais. Ao recusar, Google Analytics, Google Tag Manager, Meta Pixel e o pixel da OpenAI deixam de usar cookies e dados pessoais do cliente (Google Consent Mode). Sem a opção ativa, o aviso funciona como antes.
+- A regra de quando mostrar o aviso e a gravação da escolha do cliente passam para a plataforma. O tema só mostra e esconde o aviso. Para quem tem tema próprio baseado no litheme: copie `templates/shared/utils/alert-cookies.liquid` (o `window.li_cookies_ctx`, o botão "Recusar" e a frase de recusa) e `assets/scripts/cookie-alert.webc.js`. Sem essa atualização, o aviso continua funcionando como hoje, mas sem a opção de recusar.
+
 ## 75 — 2026-12-01
 
 - HTMX atualizado da versão 4.0.1 para a 4.0.2. Corrige falha na troca de conteúdo no Chrome 124 a 145.
