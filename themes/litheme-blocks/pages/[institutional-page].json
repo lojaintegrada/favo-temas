@@ -39,8 +39,8 @@
           "type": "container",
           "components": [
             {
-              "type": "template",
-              "template": "shared/components/banner/full.liquid",
+              "type": "block",
+              "block": "banner_full",
               "data": {
                 "banners": {
                   "args": {
@@ -52,8 +52,8 @@
               }
             },
             {
-              "type": "template",
-              "template": "shared/components/banner/stripe-banners.liquid",
+              "type": "block",
+              "block": "banner_stripe",
               "data": {
                 "banners": {
                   "args": {
@@ -65,8 +65,8 @@
               }
             },
             {
-              "type": "template",
-              "template": "shared/components/banner/mini.liquid",
+              "type": "block",
+              "block": "banner_mini",
               "data": {
                 "banners": {
                   "args": {
@@ -87,8 +87,8 @@
               "components": []
             },
             {
-              "type": "template",
-              "template": "shared/components/banner/showcase.liquid",
+              "type": "block",
+              "block": "banner_showcase",
               "data": {
                 "banners": {
                   "args": {

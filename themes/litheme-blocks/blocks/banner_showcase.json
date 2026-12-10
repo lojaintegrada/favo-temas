@@ -1,0 +1,45 @@
+{
+  "name": "banner_showcase",
+  "display_name": "Banners de vitrine",
+  "description": "Banners cadastrados na posição \"Vitrine\". Use vários blocos na mesma página para mostrar partes diferentes da lista.",
+  "template": "shared/components/banner/showcase",
+  "required_data": {
+    "banners": { "function": "get_banners", "args": { "position": "showcase" } }
+  },
+  "properties_schema": {
+    "type": "object",
+    "properties": {
+      "show_title": { "type": "boolean", "title": "Mostrar o título do banner sobre a imagem", "default": true },
+      "image_ratio": {
+        "type": "string",
+        "title": "Proporção da imagem",
+        "default": "original",
+        "oneOf": [
+          { "const": "original", "title": "Original (a imagem define a altura)" },
+          { "const": "fixed", "title": "Padronizada (recorta a imagem na proporção do banner)" }
+        ]
+      },
+      "offset": {
+        "type": "integer",
+        "title": "Começar pelo banner nº",
+        "default": 1,
+        "minimum": 1
+      },
+      "limit": {
+        "type": "integer",
+        "title": "Quantidade de banners (vazio mostra todos)",
+        "minimum": 1
+      },
+      "columns": {
+        "type": "integer",
+        "title": "Banners por linha no computador",
+        "default": 1,
+        "oneOf": [
+          { "const": 1, "title": "1" },
+          { "const": 2, "title": "2" },
+          { "const": 3, "title": "3" }
+        ]
+      }
+    }
+  }
+}
