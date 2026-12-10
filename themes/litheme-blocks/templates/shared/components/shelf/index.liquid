@@ -12,6 +12,7 @@
   - show_title: Boolean para mostrar título (default: true se title existir)
   - list_id: Identificador estável da lista para o evento view_item_list (ex.: 'highlights')
   - list_name: Nome da lista nos relatórios (default: title)
+  - image_ratio: 'original' (padrão) ou 'fixed' (foto do produto em 1:1)
 
   Uso:
   {% render 'shared/components/shelf/index', products: array_de_produtos, title: 'Título' %}
@@ -116,7 +117,7 @@
           >
             {% for product in shelf_products %}
               <div class="embla__slide min-w-0">
-                {% render 'shared/components/product-card/index', product: product, forloop: forloop %}
+                {% render 'shared/components/product-card/index', product: product, forloop: forloop, image_ratio: image_ratio %}
               </div>
             {% endfor %}
           </div>
@@ -147,7 +148,7 @@
       {%- endif -%}
       <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4 pr-5">
         {% for product in shelf_products %}
-          {% render 'shared/components/product-card/index', product: product, forloop: forloop %}
+          {% render 'shared/components/product-card/index', product: product, forloop: forloop, image_ratio: image_ratio %}
         {% endfor %}
       </div>
     {%- endif -%}

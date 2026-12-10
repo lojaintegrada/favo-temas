@@ -4,19 +4,34 @@
   "description": "Carrossel com os banners cadastrados na posição \"Mini banner\".",
   "template": "shared/components/banner/mini",
   "required_data": {
-    "banners": { "function": "get_banners", "args": { "position": "mini" } }
+    "banners": {
+      "function": "get_banners",
+      "args": {
+        "position": "mini"
+      }
+    }
   },
   "properties_schema": {
     "type": "object",
     "properties": {
-      "show_title": { "type": "boolean", "title": "Mostrar o título do banner sobre a imagem", "default": true },
+      "show_title": {
+        "type": "boolean",
+        "title": "Mostrar o título do banner sobre a imagem",
+        "default": true
+      },
       "image_ratio": {
         "type": "string",
         "title": "Proporção da imagem",
         "default": "original",
         "oneOf": [
-          { "const": "original", "title": "Original (a imagem define a altura)" },
-          { "const": "fixed", "title": "Padronizada (recorta a imagem na proporção do banner)" }
+          {
+            "const": "original",
+            "title": "Original (a imagem define a altura)"
+          },
+          {
+            "const": "fixed",
+            "title": "Padronizada (recorta a imagem na proporção do banner)"
+          }
         ]
       }
     }
