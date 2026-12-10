@@ -1,0 +1,22 @@
+{
+  "$schema": "https://cdn.awsli.com.br/public/render/schema/pages-v4.json",
+  "partial": {
+    "path": "/partial/menu/product-suggestion",
+    "components": [
+      {
+        "data": {
+          "suggestion_products": {
+            "function": "get_products",
+            "args": {
+              "size": 3,
+              "preset": "BestSellingProducts"
+            }
+          }
+        },
+        "template": "shared/components/header/components/menu/product-suggestion.liquid"
+      }
+    ]
+  },
+  "_version": "4",
+  "global_data": {}
+}

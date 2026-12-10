@@ -1,0 +1,35 @@
+{% render 'shared/utils/alert-cookies' %}
+{% render 'shared/utils/toast' %}
+<div hx-get="{{ routes.messages }}" hx-trigger="load[document.cookie.includes('li_msgs=')]" hx-swap="none"></div>
+
+{% if layout_attributes.newsletter.boxnews_popup or layout_attributes.newsletter.boxnews_barra %}
+  {% render 'shared/components/newsletter/popup', async: true %}
+  <script defer src="{% asset_url '/scripts/newsletter-subscribe.webc.js' %}"></script>
+{% endif %}
+
+<script>
+  document.addEventListener('li-messages', function (evt) {
+    evt.detail.messages.forEach(function (message) {
+      window.toast(message.text, {type: message.type});
+    });
+  });
+
+  document.addEventListener('htmx:response:error', function (evt) {
+    if ((evt.detail.ctx.response.headers.get('HX-Trigger') || '').includes('"li-messages"')) return;
+    window.toast('Falha ao executar ação. Tente novamente', {type: 'error'});
+  });
+
+  document.addEventListener('htmx:config:request', function (evt) {
+    var only = evt.detail.ctx.sourceElement?.getAttribute('data-send-only');
+    if (!only) return;
+    var keep = only.split(',').map(function (name) { return name.trim(); });
+    var body = evt.detail.ctx.request.body;
+    if (!body || typeof body.delete !== 'function') return;
+    Array.from(new Set(body.keys())).forEach(function (name) {
+      if (keep.indexOf(name) === -1) body.delete(name);
+    });
+  });
+</script>
+
+<div id="freight-calculator-portal"></div>
+<div id="coupon-portal"></div>

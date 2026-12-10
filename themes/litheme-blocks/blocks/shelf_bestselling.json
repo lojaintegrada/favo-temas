@@ -1,0 +1,16 @@
+{
+  "name": "shelf_bestselling",
+  "display_name": "Vitrine de mais vendidos",
+  "description": "Vitrine dos produtos mais vendidos na home.",
+  "template": "pages/home/shelf-bestselling",
+  "allowed_pages": ["/"],
+  "required_data": {
+    "shelf_result": { "function": "get_products", "args": { "preset": "BestSellingProducts", "size": 8 } }
+  },
+  "properties_schema": {
+    "type": "object",
+    "properties": {
+      "title": { "type": "string", "title": "Título", "default": "Mais Vendidos" }
+    }
+  }
+}

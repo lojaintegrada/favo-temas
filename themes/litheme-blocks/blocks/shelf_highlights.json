@@ -1,0 +1,16 @@
+{
+  "name": "shelf_highlights",
+  "display_name": "Vitrine de destaques",
+  "description": "Vitrine de produtos em destaque na home.",
+  "template": "pages/home/shelf-highlights",
+  "allowed_pages": ["/"],
+  "required_data": {
+    "shelf_result": { "function": "get_products", "args": { "preset": "HighlightedProducts", "size": 8 } }
+  },
+  "properties_schema": {
+    "type": "object",
+    "properties": {
+      "title": { "type": "string", "title": "Título", "default": "Destaques" }
+    }
+  }
+}

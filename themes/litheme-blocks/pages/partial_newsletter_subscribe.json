@@ -1,0 +1,13 @@
+{
+  "$schema": "https://cdn.awsli.com.br/public/render/schema/pages-v4.json",
+  "partial": {
+    "path": "/partial/newsletter/subscribe",
+    "components": [
+      {
+        "template": "shared/components/newsletter/bar.liquid"
+      }
+    ]
+  },
+  "_version": "4",
+  "global_data": {}
+}
