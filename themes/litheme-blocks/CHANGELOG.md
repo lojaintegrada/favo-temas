@@ -9,3 +9,4 @@
 - Cada bloco de banner tem a opção "Proporção da imagem". "Original" segue a altura da imagem enviada. "Padronizada" recorta a imagem numa proporção fixa: banner principal 4:5 no celular e 5:2 no computador, mini banner quadrado, vitrine 8:5 e tarja 6:1.
 - Os blocos de banner principal, mini banners e banners de vitrine têm a opção de mostrar ou esconder o título do banner sobre a imagem. Por padrão o título aparece.
 - Banners de vitrine: cada bloco define a partir de qual banner começa, quantos mostra e quantos ficam por linha no computador (1, 2 ou 3). Assim a página pode ter vários blocos de vitrine, cada um com uma parte da lista.
+- As vitrines da home (Destaques, Lançamentos e Mais Vendidos) têm a opção "Proporção da imagem". "Original" segue a altura da foto do produto. "Quadrada" recorta todas as fotos em 1:1, para os cards ficarem do mesmo tamanho.

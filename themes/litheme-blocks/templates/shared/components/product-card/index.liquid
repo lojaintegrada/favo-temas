@@ -1,5 +1,6 @@
 {%- assign img_width = img_width | default: '700' -%}
 {%- assign img_height = img_height | default: '350' -%}
+{%- if image_ratio == 'fixed' -%}{%- assign img_height = img_width -%}{%- endif -%}
 {%- assign img_sizes = sizes | default: "(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 300px" -%}
 {%- assign img_url_prefix = ctx.static_domain | append: '/' | append: img_width | append: 'x' | append: img_height -%}
 {%- capture additional_classes -%}
@@ -34,7 +35,7 @@
   data-skus="{{ product_skus_variation_match | default: '{}' }}"
   data-buy-url="{{ product_buy_url }}"
 >
-  {% render 'shared/components/product-card/components/image', product: product, img_url_prefix: img_url_prefix, img_width: img_width, img_height: img_height, sizes: img_sizes, forloop: forloop, product_buy_url: product_buy_url %}
+  {% render 'shared/components/product-card/components/image', product: product, img_url_prefix: img_url_prefix, img_width: img_width, img_height: img_height, sizes: img_sizes, forloop: forloop, product_buy_url: product_buy_url, image_ratio: image_ratio %}
   <div class="flex flex-col gap-1 p-3 pb-6 min-h-40 md:min-h-44">
     {% render 'shared/components/product-card/components/title', product: product %}
     {% appsection shelf_after_product_title %}

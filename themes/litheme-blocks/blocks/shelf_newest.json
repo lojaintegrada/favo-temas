@@ -10,7 +10,16 @@
   "properties_schema": {
     "type": "object",
     "properties": {
-      "title": { "type": "string", "title": "Título", "default": "Lançamentos" }
+      "title": { "type": "string", "title": "Título", "default": "Lançamentos" },
+      "image_ratio": {
+        "type": "string",
+        "title": "Proporção da imagem",
+        "default": "original",
+        "oneOf": [
+          { "const": "original", "title": "Original (a imagem define a altura)" },
+          { "const": "fixed", "title": "Quadrada (recorta a imagem do produto em 1:1)" }
+        ]
+      }
     }
   }
 }

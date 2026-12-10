@@ -1,15 +1,16 @@
 {%- assign img_obj = product.images[0] -%}
 {%- assign img_url = img_obj.path | default: '/0/0/common/product-no-image.gif' -%}
+{%- assign fixed = false -%}{%- if image_ratio == 'fixed' -%}{%- assign fixed = true -%}{%- endif -%}
 {%- assign srcset_widths = '100,120,150,180,200,220,250,280,300,350,400,450,500,550,600,650,700,750,800' | split: ',' -%}
 <div class="relative flex-1 flex items-center">
-  <div class="flex justify-center overflow-hidden relative m-auto w-full max-w-full min-h-ful">
+  <div class="flex justify-center overflow-hidden relative m-auto w-full max-w-full min-h-ful{% if fixed %} aspect-square rounded-box{% endif %}">
     <img
       src="{{ img_url_prefix }}{{ img_url }}"
-      srcset="{% for w in srcset_widths %}{{ ctx.static_domain }}/{{ w }}x{{ w | times: 2 }}{{ img_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+      srcset="{% for w in srcset_widths %}{{ ctx.static_domain }}/{{ w }}x{% if fixed %}{{ w }}{% else %}{{ w | times: 2 }}{% endif %}{{ img_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
       sizes="{{ sizes }}"
       data-id="product-image"
       alt="{{ product.name }}"
-      class="h-auto w-full object-cover object-center rounded-box"
+      class="{% if fixed %}h-full{% else %}h-auto{% endif %} w-full object-cover object-center rounded-box"
       width="{{ img_obj.width | default: img_width }}"
       height="{{ img_obj.height | default: img_height }}"
       loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
