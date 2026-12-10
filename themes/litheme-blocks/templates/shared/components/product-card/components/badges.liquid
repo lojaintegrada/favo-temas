@@ -10,23 +10,23 @@
 
 <div class="absolute top-1 left-1 gap-1 flex flex-wrap">
   {%- if discount_percentage > 0 -%}
-    <span class="badge badge-soft badge-primary badge-sm">
+    <span class="badge badge-primary badge-sm">
       -{{ discount_percentage | round: 0 }}%
     </span>
   {%- endif -%}
   {%- for teaser in offers_teasers limit: 1 -%}
-    <span class="badge badge-soft badge-primary badge-sm">
+    <span class="badge badge-primary badge-sm">
       {{ teaser }}
     </span>
   {%- endfor -%}
-  {%- if product_created_at < 30 -%}
-    <span class="badge badge-soft badge-success badge-sm">
-      Lançamento
+  {%- if product.free_shipping -%}
+    <span class="badge badge-primary badge-sm">
+      Frete Grátis
     </span>
   {%- endif -%}
-  {%- if product.free_shipping -%}
-    <span class="badge badge-soft badge-success badge-sm">
-      Frete Grátis
+  {%- if product_created_at < 30 -%}
+    <span class="badge badge-neutral badge-sm">
+      Lançamento
     </span>
   {%- endif -%}
 </div>

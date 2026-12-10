@@ -145,6 +145,10 @@
   );
 }
 
+@utility badge-neutral {
+  border-color: var(--color-base-200);
+}
+
 /* Button */
 
 @utility btn {

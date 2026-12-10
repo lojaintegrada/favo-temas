@@ -10,3 +10,5 @@
 - Os blocos de banner principal, mini banners e banners de vitrine têm a opção de mostrar ou esconder o título do banner sobre a imagem. Por padrão o título aparece.
 - Banners de vitrine: cada bloco define a partir de qual banner começa, quantos mostra e quantos ficam por linha no computador (1, 2 ou 3). Assim a página pode ter vários blocos de vitrine, cada um com uma parte da lista.
 - As vitrines da home (Destaques, Lançamentos e Mais Vendidos) têm a opção "Proporção da imagem". "Original" segue a altura da foto do produto. "Quadrada" recorta todas as fotos em 1:1, para os cards ficarem do mesmo tamanho.
+- Os selos de desconto, promoção e "Frete Grátis" no card e na página de produto passam a ter fundo preenchido na cor principal da loja, em vez do fundo claro. "Frete Grátis" deixa de ser verde. O selo "Lançamento" do card fica em cor neutra com uma borda fina e aparece depois dos outros selos.
+- Os selos e o botão de compra do card ficam presos aos cantos da foto. Antes, numa vitrine em que um card fica mais alto que a foto, eles podiam aparecer fora dela.
