@@ -79,7 +79,10 @@
             {
               "type": "block",
               "block": "banner_showcase",
-              "properties": { "offset": 1, "limit": 2 },
+              "properties": {
+                "offset": 1,
+                "limit": 2
+              },
               "data": {
                 "banners": {
                   "args": {
@@ -119,7 +122,9 @@
             {
               "type": "block",
               "block": "banner_showcase",
-              "properties": { "offset": 3 },
+              "properties": {
+                "offset": 3
+              },
               "data": {
                 "banners": {
                   "args": {
