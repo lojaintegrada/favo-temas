@@ -11,6 +11,9 @@
     show_title - mostra título e botão sobre a foto
     cta_label  - texto do botão
 {%- endcomment -%}
+{%- comment -%} Com setas, a área do título reserva a largura delas no celular, onde os 25% que sobram ao lado do título não bastam {%- endcomment -%}
+{%- assign headline_pr = '' -%}
+{%- if banners.size > 1 -%}{%- assign headline_pr = 'pr-28 md:pr-4' -%}{%- endif -%}
 <carousel-embla
   data-loop="true"
   data-autoplay="true"
@@ -42,7 +45,7 @@
             %}
             {%- if show_title and banner.title -%}
               <span class="absolute inset-0 flex items-end bg-linear-to-t from-black/60 to-transparent to-70%">
-                <span class="container flex flex-col items-start pb-10 md:pb-14">
+                <span class="container flex flex-col items-start pb-10 md:pb-14 {{ headline_pr }}">
                   {% render 'shared/components/banner/partials/hero-headline', banner: banner, cta_label: cta_label, has_link: has_link %}
                 </span>
               </span>
