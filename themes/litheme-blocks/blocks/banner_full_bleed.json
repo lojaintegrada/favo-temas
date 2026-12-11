@@ -1,0 +1,29 @@
+{
+  "name": "banner_full_bleed",
+  "display_name": "Banner principal em tela cheia",
+  "description": "Carrossel com os banners cadastrados na posição \"Full banner\", ocupando a largura toda da tela, com título e botão sobre a imagem.",
+  "template": "shared/components/banner/full-bleed",
+  "required_data": {
+    "banners": {
+      "function": "get_banners",
+      "args": {
+        "position": "full"
+      }
+    }
+  },
+  "properties_schema": {
+    "type": "object",
+    "properties": {
+      "show_title": {
+        "type": "boolean",
+        "title": "Mostrar o título e o botão sobre a imagem",
+        "default": true
+      },
+      "cta_label": {
+        "type": "string",
+        "title": "Texto do botão",
+        "default": "Confira"
+      }
+    }
+  }
+}
