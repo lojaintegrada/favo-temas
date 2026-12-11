@@ -16,3 +16,4 @@
 - Carrosséis com troca automática (banner principal e tarja): a troca para quando o cliente usa as setas ou as barras de posição, como já acontecia ao arrastar. Para quem ativou "reduzir movimento" no sistema, a troca de banner (automática, pelas setas ou pelas barras) acontece sem a animação de deslizar.
 - Em todos os carrosséis (vitrines, mini banners, banners e sugestões da busca), tocar ou clicar num item cortado pela borda da tela rola o carrossel até ele, em vez de abrir o item. Itens inteiros na tela abrem normalmente.
 - Novo bloco "Banner principal em tela cheia", com os banners da posição "Full banner" ocupando a largura toda da tela. Título e botão ficam sobre a imagem, e as setas, à direita.
+- Banners mais nítidos com a opção "Original" de proporção: imagens mais altas que o formato esperado da posição (por exemplo, uma tarja ou um mini banner mais alto que o comum) deixam de chegar menores que o espaço e de aparecer ampliadas.
