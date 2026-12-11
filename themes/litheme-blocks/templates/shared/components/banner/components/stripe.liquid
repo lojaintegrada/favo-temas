@@ -6,7 +6,8 @@
   {% for banner in banners %}
     {% if banner %}
       <div class="w-full">
-        {% if banner.url and banner.url contains '/' %}
+        {%- assign has_link = false -%}{%- if banner.url and banner.url contains '/' -%}{%- assign has_link = true -%}{%- endif -%}
+        {% if has_link %}
           <a href="{{ banner.url }}" target="{{ banner.target | default:'_self' }}" class="block">
         {% endif %}
           <picture class="block rounded-box relative{% if fixed %} overflow-hidden aspect-[6/1]{% endif %}">
@@ -31,7 +32,7 @@
               loading="lazy"
             />
           </picture>
-        {% if banner.url and banner.url contains '/' %}
+        {% if has_link %}
           </a>
         {% endif %}
       </div>

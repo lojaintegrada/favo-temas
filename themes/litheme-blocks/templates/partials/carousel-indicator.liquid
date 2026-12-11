@@ -1,0 +1,17 @@
+{%- comment -%}
+  Indicador de posição em barras. O carrossel marca aria-current="true" no botão
+  ativo, e a barra ativa fica mais larga e na cor principal. Área de toque de 24px.
+
+  Locals:
+    total - número de slides
+{%- endcomment -%}
+{%- for i in (1..total) -%}
+  <button
+    type="button"
+    data-carousel-dot
+    class="group flex h-6 items-center justify-center px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content"
+    aria-label="Ir para o slide {{ i }}"
+  >
+    <span class="block h-1 w-6 rounded-full bg-base-300 transition-[width,background-color] duration-200 group-aria-current:w-9 group-aria-current:bg-primary"></span>
+  </button>
+{%- endfor -%}

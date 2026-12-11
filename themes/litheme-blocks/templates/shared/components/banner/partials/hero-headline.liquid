@@ -1,0 +1,22 @@
+{%- comment -%}
+  Título e botão sobre a foto do hero. O título é branco fixo, e não a cor de texto da
+  loja (base-content), porque o fundo dele é a foto, não o fundo da página. O gradiente
+  escuro que a variante põe atrás garante o contraste com qualquer foto.
+  O botão é um <span>, porque o slide inteiro já é o link.
+
+  Locals:
+    banner    - item de data.banners
+    cta_label - texto do botão
+    has_link  - o banner tem link (sem link, não há botão)
+{%- endcomment -%}
+<span class="flex flex-col items-start gap-6 max-w-[75%]">
+  <h2 class="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight text-white">{{ banner.title }}</h2>
+  {%- if has_link -%}
+    <span class="btn btn-primary btn-md">
+      {{ cta_label }}
+      <svg class="fill-current size-6" role="img" aria-hidden="true">
+        <use xlink:href="/static/img/fontawesome-solid.svg#circle-arrow-right" href="/static/img/fontawesome-solid.svg#circle-arrow-right"></use>
+      </svg>
+    </span>
+  {%- endif -%}
+</span>
