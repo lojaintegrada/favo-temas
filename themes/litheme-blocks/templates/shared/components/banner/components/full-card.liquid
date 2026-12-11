@@ -59,11 +59,14 @@
               {%- if has_link -%}
                 <a href="{{ banner.url }}" target="{{ banner.target | default: '_self' }}" class="block w-full h-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-base-content">
               {%- endif -%}
-                {% render 'shared/components/banner/partials/hero-picture',
+                {% render 'shared/components/banner/partials/picture',
                   banner: banner,
                   picture_class: 'block w-full h-full',
                   sizes: '(min-width: 1875px) 1500px, (min-width: 48rem) 80vw, 100vw',
-                  eager: eager
+                  eager: eager,
+                  img_class: 'block w-full h-full object-cover',
+                  fallback_size: '1920x700',
+                  fallback_size_mobile: '767x767'
                 %}
                 {%- if show_title and banner.title -%}
                   <span class="absolute inset-0 flex flex-col items-start justify-end pb-6 px-6 bg-linear-to-t from-black/60 to-transparent to-70%">
