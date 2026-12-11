@@ -85,7 +85,7 @@ if (!customElements.get('carousel-embla')) {
       this.handleWheelScroll = this.handleWheelScroll.bind(this);
       this.handleResize = this.handleResize.bind(this);
       this.handlePeekClick = this.handlePeekClick.bind(this);
-      this.handlePointerDown = this.handlePointerDown.bind(this);
+      this.playAutoplay = this.playAutoplay.bind(this);
     }
 
     /**
@@ -211,13 +211,16 @@ if (!customElements.get('carousel-embla')) {
       const autoplayDelay = parseInt(this.getAttribute('data-autoplay-delay')) || 5000;
 
       const autoplayMobile = this.getAttribute('data-autoplay-mobile') !== 'false';
-      const autoplayEnabled = autoplay && (autoplayMobile || window.innerWidth >= EmblaCarousel.BREAKPOINTS.md);
 
       this.jump = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-      this.autoplayConfig = autoplayEnabled ? {
+      // data-autoplay-mobile="false": o breakpoint do plugin liga o autoplay só a partir de md,
+      // e o embla reavalia sozinho quando a tela cruza o breakpoint (ex.: girar o celular)
+      this.autoplayConfig = autoplay ? {
         delay: autoplayDelay,
-        instant: this.jump
+        instant: this.jump,
+        active: autoplayMobile,
+        breakpoints: { [`(min-width: ${EmblaCarousel.BREAKPOINTS.md}px)`]: { active: true } }
       } : null;
 
       this.showProgress = this.getAttribute('data-show-progress') === 'true';
@@ -461,9 +464,10 @@ if (!customElements.get('carousel-embla')) {
         this.emblaApi.on('scroll', this.handleWheelScroll);
       }
       this.emblaNode.addEventListener('click', this.handlePeekClick, true);
-      this.emblaNode.addEventListener('pointerdown', this.handlePointerDown);
-      if (this.autoplayConfig && this.emblaApi.snapList().length > 1) {
-        this.emblaApi.plugins().autoplay?.play();
+      if (this.autoplayConfig) {
+        // reativado pelo breakpoint, o plugin não volta a tocar sozinho
+        this.emblaApi.on('reinit', this.playAutoplay);
+        this.playAutoplay();
       }
     }
 
@@ -474,16 +478,14 @@ if (!customElements.get('carousel-embla')) {
      * @returns {void}
      */
     stopAutoplay() {
+      this.autoplayStopped = true;
       this.emblaApi?.plugins()?.autoplay?.stop();
     }
 
-    /**
-     * Guarda onde o toque começou, para o clique distinguir arraste de clique
-     * @private
-     * @param {PointerEvent} event
-     */
-    handlePointerDown(event) {
-      this.pointerStartX = event.clientX;
+    /** @private */
+    playAutoplay() {
+      if (this.autoplayStopped || this.emblaApi.snapList().length < 2) return;
+      this.emblaApi.plugins().autoplay?.play();
     }
 
     /**
@@ -494,7 +496,8 @@ if (!customElements.get('carousel-embla')) {
      */
     handlePeekClick(event) {
       if (!this.emblaApi) return;
-      if (Math.abs(event.clientX - this.pointerStartX) > 10) return;
+      // o embla já cancelou o clique que encerra um arraste
+      if (event.defaultPrevented) return;
       const slide = event.target.closest('.embla__slide');
       if (!slide) return;
       const view = this.emblaNode.getBoundingClientRect();
@@ -687,7 +690,6 @@ if (!customElements.get('carousel-embla')) {
       }
 
       this.emblaNode?.removeEventListener('click', this.handlePeekClick, true);
-      this.emblaNode?.removeEventListener('pointerdown', this.handlePointerDown);
     }
 
     /**
