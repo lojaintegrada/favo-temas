@@ -1,0 +1,70 @@
+{%- comment -%}
+  Banner principal em tela cheia: a foto ocupa a largura toda da tela, sem margem nem
+  cantos arredondados. Título e botão ficam sobre a foto, alinhados ao container da
+  página, com o gradiente escuro embaixo para dar contraste.
+
+  Altura: 55svh no celular e 60vh no computador. As setas ficam sobre a foto, à direita,
+  na linha do botão, nos dois tamanhos de tela.
+
+  Locals:
+    banners    - data.banners
+    show_title - mostra título e botão sobre a foto
+    cta_label  - texto do botão
+{%- endcomment -%}
+{%- comment -%} Com setas, a área do título reserva a largura delas no celular, onde os 25% que sobram ao lado do título não bastam {%- endcomment -%}
+{%- assign headline_pr = '' -%}
+{%- if banners.size > 1 -%}{%- assign headline_pr = 'pr-28 md:pr-4' -%}{%- endif -%}
+<carousel-embla
+  data-loop="true"
+  data-autoplay="true"
+  data-autoplay-delay="10000"
+  data-autoplay-mobile="false"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Banners em destaque"
+  class="relative block content-auto-[500px]"
+>
+  <div class="embla overflow-hidden">
+    <div class="embla__container flex">
+      {%- for banner in banners -%}
+        {%- assign has_link = false -%}{%- if banner.url and banner.url contains '/' -%}{%- assign has_link = true -%}{%- endif -%}
+        <div
+          class="embla__slide relative flex-[0_0_100%] min-w-0 bg-base-200"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ forloop.index }} de {{ banners.size }}"
+        >
+          {%- if has_link -%}
+            <a href="{{ banner.url }}" target="{{ banner.target | default: '_self' }}" class="block w-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-base-content">
+          {%- endif -%}
+            {% render 'shared/components/banner/partials/hero-picture',
+              banner: banner,
+              picture_class: 'block w-full h-[55svh] md:h-[60vh]',
+              sizes: '100vw',
+              eager: forloop.first
+            %}
+            {%- if show_title and banner.title -%}
+              <span class="absolute inset-0 flex items-end bg-linear-to-t from-black/60 to-transparent to-70%">
+                <span class="container flex flex-col items-start pb-10 md:pb-14 {{ headline_pr }}">
+                  {% render 'shared/components/banner/partials/hero-headline', banner: banner, cta_label: cta_label, has_link: has_link %}
+                </span>
+              </span>
+            {%- endif -%}
+          {%- if has_link -%}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- if banners.size > 1 -%}
+    <div class="pointer-events-none absolute inset-x-0 bottom-0">
+      <div class="container flex justify-end pb-10 md:pb-14">
+        <div class="pointer-events-auto inline-flex gap-2">
+          {% render 'partials/carousel-arrow', direction: 'prev', on_media: true %}
+          {% render 'partials/carousel-arrow', direction: 'next', on_media: true %}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</carousel-embla>

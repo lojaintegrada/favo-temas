@@ -4,6 +4,7 @@
   Locals:
     direction - 'prev' | 'next'
     class     - classes extras de posição/visibilidade
+    on_media  - true quando a seta fica sobre a foto: fundo escuro translúcido e ícone branco
 {%- endcomment -%}
 {%- if direction == 'prev' -%}
   {%- assign control = 'data-carousel-prev' -%}
@@ -14,7 +15,13 @@
   {%- assign icon = 'chevron-right' -%}
   {%- assign label = 'Próximo slide' -%}
 {%- endif -%}
-<button type="button" {{ control }} class="size-11 inline-flex items-center justify-center rounded-field bg-base-200 text-base-content hover:bg-base-300 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content {{ class }}" aria-label="{{ label }}">
+{%- if on_media -%}
+  {%- comment -%} Sem gradiente atrás (banner sem título), o fundo precisa garantir 3:1 sobre foto branca, e o foco tem dois tons para aparecer sobre qualquer foto {%- endcomment -%}
+  {%- assign colors = 'bg-black/60 text-white hover:bg-black/75 focus-visible:outline-white focus-visible:shadow-[0_0_0_2px_black]' -%}
+{%- else -%}
+  {%- assign colors = 'bg-base-200 text-base-content hover:bg-base-300 focus-visible:outline-base-content' -%}
+{%- endif -%}
+<button type="button" {{ control }} class="size-11 inline-flex items-center justify-center rounded-field {{ colors }} transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 {{ class }}" aria-label="{{ label }}">
   <svg class="fill-current size-4" role="img" aria-hidden="true">
     <use xlink:href="/static/img/fontawesome-solid.svg#{{ icon }}" href="/static/img/fontawesome-solid.svg#{{ icon }}"></use>
   </svg>
